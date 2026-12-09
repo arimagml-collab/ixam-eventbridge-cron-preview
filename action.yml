@@ -1,0 +1,25 @@
+name: EventBridge cron preview
+description: Preview AWS EventBridge Scheduler cron changes and warn about skipped or repeated local times
+inputs:
+  cron:
+    description: Six-field AWS cron expression after the proposed change
+    required: true
+  time-zone:
+    description: IANA time zone after the proposed change
+    required: true
+  before-cron:
+    description: Optional old six-field expression for a before and after comparison
+    required: false
+  before-time-zone:
+    description: Old IANA time zone; defaults to time-zone
+    required: false
+  reference-time:
+    description: Optional ISO UTC timestamp for a deterministic demo
+    required: false
+  count:
+    description: Number of upcoming occurrences per schedule, 1 to 30
+    default: '12'
+    required: false
+runs:
+  using: node24
+  main: index.mjs
