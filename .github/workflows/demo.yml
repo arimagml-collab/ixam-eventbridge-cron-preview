@@ -1,0 +1,22 @@
+name: Preview and test the example
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node --test
+      - uses: ./
+        with:
+          before-cron: 'cron(30 3 * * ? *)'
+          cron: 'cron(30 2 * * ? *)'
+          time-zone: America/New_York
+          reference-time: '2027-03-13T00:00:00Z'
